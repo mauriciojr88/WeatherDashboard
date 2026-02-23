@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Painel Meteorológico</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="header">
+        <div class="container header__content">
+            <div class="brand">
+                <span class="brand__title">Painel Meteorológico</span>
+                <span class="brand__subtitle">OpenWeatherMap + .NET</span>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        @RenderBody()
+    </main>
+    <footer class="footer">
+        <div class="container footer__content">
+            <span>Projeto de Teste - Almeida Krüger</span>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/dashboard.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

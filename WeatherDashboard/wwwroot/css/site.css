@@ -1,0 +1,299 @@
+:root {
+    --bg: #0b1220;
+    --text: #e9eefc;
+    --muted: #a7b1d6;
+    --border: rgba(255, 255, 255, .08);
+    --primary: #3b82f6;
+    --primary2: #1f4fd7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: radial-gradient(1200px 500px at 30% 0%, #18264c 0%, var(--bg) 50%);
+    color: var(--text);
+}
+
+/* Layout full height para footer no final */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: min(1100px, 92vw);
+    margin: 0 auto;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(17, 26, 46, .65);
+    backdrop-filter: blur(8px);
+}
+
+.header__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+}
+
+.brand__title {
+    font-weight: 700;
+    font-size: 18px;
+    display: block;
+}
+
+.brand__subtitle {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer {
+    margin-top: 26px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.panel {
+    padding: 22px 0 26px;
+}
+
+.panel__header h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+.muted {
+    color: var(--muted);
+    margin: 0;
+}
+
+.grid {
+    display: grid;
+    gap: 14px;
+}
+
+.grid--2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.grid--margin {
+    margin-top: 14px;
+}
+
+.card {
+    background: rgba(15, 26, 51, .75);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+
+.card h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+
+.card h3 {
+     margin: 0 0 10px;
+     font-size: 14px;
+     color: var(--muted);
+}
+
+.field {
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+select,
+input[type="date"] {
+    width: 100%;
+    padding: 10px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, .15);
+    color: var(--text);
+}
+
+.button {
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: white;
+    background: linear-gradient(90deg, var(--primary), var(--primary2));
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button--secondary {
+    background: rgba(59, 130, 246, .18);
+    border: 1px solid rgba(59, 130, 246, .35);
+}
+
+.separator {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+}
+
+.list {
+    margin: 0;
+    padding-left: 16px;
+    color: var(--text);
+}
+
+.list li {
+    margin: 6px 0;
+}
+
+.kpi {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    background: rgba(0, 0, 0, .10);
+}
+
+.kpi__label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.kpi__value {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.table-wrapper {
+    overflow: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-top: 12px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+.table th,
+.table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+    text-align: left;
+    font-size: 13.5px;
+}
+
+.table th {
+     position: sticky;
+     top: 0;
+     background: rgba(17, 26, 46, .95);
+     color: var(--muted);
+}
+
+/* zebrado leve na tabela */
+.table tbody tr:nth-child(even) {
+     background: rgba(255, 255, 255, 0.03);
+}
+
+@media (max-width: 900px) {
+    .grid--2 {
+         grid-template-columns: 1fr;
+    }
+
+    .header__content {
+         padding: 14px 0;
+    }
+}
+
+/* Ajustes específicos para os cards dos gráficos */
+.grid--2.grid--margin .card {
+    height: 380px;
+    /* mais espaço vertical */
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    /* mais respirabilidade interna */;
+}
+
+.grid--2.grid--margin .card h2 {
+    margin: 0 0 16px;
+    font-size: 17px;
+    flex-shrink: 0;
+    text-align: center;
+    /* título centralizado */;
+}
+
+/* Canvas dos gráficos preenchendo bem o espaço */
+.grid--2.grid--margin .card canvas {
+    flex: 1 1 auto;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 220px;
+    /* evita ficar pequeno demais */;
+}
+
+/* Estilização completa do select para tema escuro */
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(20, 30, 60, 0.7); /* fundo mais escuro e visível */
+    color: var(--text);
+    font-size: 14px;
+    appearance: none; /* remove estilo nativo */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a7b1d6' d='M6 9l-4-4h8z'/%3E%3C/svg%3E"); /* seta customizada */
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    cursor: pointer;
+}
+
+/* Remove o fundo branco padrão das opções no dropdown */
+select option {
+     background: #0f1a33; /* fundo escuro para as opções */
+     color: var(--text);
+     padding: 8px 12px;
+}
+
+/* Opção selecionada / hover no dropdown */
+select option:checked,
+select option:hover {
+     background: var(--primary); /* destaque azul quando selecionada ou hover */
+     color: white;
+}
+
+/* Firefox precisa de mais forçamento */
+select:-moz-focusring {
+     color: transparent;
+     text-shadow: 0 0 0 var(--text);
+}

@@ -1,0 +1,13 @@
+name: WeatherDashboard
+
+services:
+    weatherdashboard:
+        container_name: weatherdashboard
+        build:
+            context: .
+            dockerfile: WeatherDashboard/Dockerfile
+        environment:
+            - ASPNETCORE_ENVIRONMENT=Development
+            - TZ=America/Sao_Paulo
+        ports:
+            - "8080:8080"

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="WeatherDashboard.Tests/WeatherDashboard.Tests.csproj" Id="07e4df68-f06a-4392-b807-6f08c0aae613" />
+  <Project Path="WeatherDashboard/WeatherDashboard.csproj" />
+</Solution>

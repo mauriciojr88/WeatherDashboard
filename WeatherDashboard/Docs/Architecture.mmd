@@ -1,0 +1,31 @@
+flowchart TB
+  %% =========================================================
+  %% ARQUITETURA FÍSICA (visão de implantação)
+  %% =========================================================
+  subgraph FISICA["Arquitetura física"]
+    U["Usuário (Browser)"] -->|HTTPS| APP["ASP.NET Core (.NET 10) - WeatherDashboard"]
+    APP -->|HTTP| OWM["OpenWeatherMap API"]
+    APP --> DB["EF Core InMemory (ApplicationDbContext)"]
+  end
+
+  %% =========================================================
+  %% ARQUITETURA LÓGICA (visão de componentes)
+  %% =========================================================
+  subgraph LOGICA["Arquitetura lógica"]
+    UI["Views (Razor) + HTML/CSS/JS\nDashboard responsivo + Chart.js"]
+    HC["HomeController"]
+    IRS["IWeatherRecordService\nWeatherRecordService"]
+    IWS["IWeatherService\nOpenWeatherMapWeatherService"]
+    BG["BackgroundWeatherCollector\n(HostedService a cada 15 min)"]
+    CTX["ApplicationDbContext\n(ClimatologicalQueries + Configurations)"]
+
+    UI -->|GET /Home/Index| HC
+    UI -->|GET /Home/Data| HC
+
+    HC --> IRS
+    BG --> IRS
+
+    IRS --> CTX
+    IRS --> IWS
+    IWS --> OWM
+  end

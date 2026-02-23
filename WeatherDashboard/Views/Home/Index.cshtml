@@ -1,0 +1,133 @@
+﻿@model WeatherDashboard.Models.DashboardViewModel
+
+<section class="panel">
+    <div class="panel__header">
+        <h1>Painel Meteorológico</h1>
+        <p class="muted">Selecione uma capital e monitore o histórico salvo a cada 15 minutos.</p>
+    </div>
+    <div class="grid grid--2">
+        <div class="card">
+            <h2>Capital</h2>
+            <form method="post" asp-action="ChangeCapital">
+                @Html.AntiForgeryToken()
+                <div class="field">
+                    <label for="capital">Selecione</label>
+                    <select id="capital" name="capital">
+                        @foreach (var city in Model.AvailableCapitals)
+                        {
+                            if (city == Model.SelectedCapital)
+                            {
+                                <option value="@city" selected>@city</option>
+                            }
+                            else
+                            {
+                                <option value="@city">@city</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <button class="button" type="submit">Aplicar</button>
+            </form>
+            <div class="separator"></div>
+            <h3>Última Leitura</h3>
+            @if (Model.LastQuery is null)
+            {
+                <p class="muted">Ainda não há registros. Aguarde cobrança automática ou altere a capital.</p>
+            }
+            else
+            {
+                <ul class="list">
+                    <li><strong>Data/Hora:</strong> @Model.LastQuery.QueryDateTime.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</li>
+                    <li><strong>Descrição:</strong> @Model.LastQuery.Description</li>
+                    <li><strong>Temperatura Atual:</strong> @Model.LastQuery.CurrentTemperatureC.ToString("0.0") °C</li>
+                    <li><strong>Umidade:</strong> @Model.LastQuery.HumidityPercent %</li>
+                    <li><strong>Vento:</strong> @Model.LastQuery.WindSpeedMs.ToString("0.0") m/s</li>
+                </ul>
+            }
+        </div>
+        <div class="card">
+            <h2>Filtrar</h2>
+            <form method="get" asp-action="Index">
+                <div class="grid grid--2">
+                    <div class="field">
+                        <label for="startDate">Data Inicial</label>
+                        <input id="startDate" name="startDate" type="date" value="@Model.StartDate.ToString("yyyy-MM-dd")" />
+                    </div>
+                    <div class="field">
+                        <label for="endDate">Data Final</label>
+                        <input id="endDate" name="endDate" type="date" value="@Model.EndDate.ToString("yyyy-MM-dd")" />
+                    </div>
+                </div>
+                <button class="button button--secondary" type="submit">Atualizar Periodo</button>
+            </form>
+            <div class="separator"></div>
+            <h3>Estatísticas de Hoje</h3>
+            <div class="grid grid--2">
+                <div class="kpi">
+                    <span class="kpi__label">Mínima</span>
+                    <span class="kpi__value">@Model.DailyStatistics.MinTemperatureC.ToString("0.0") °C</span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi__label">Máxima</span>
+                    <span class="kpi__value">@Model.DailyStatistics.MaxTemperatureC.ToString("0.0") °C</span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi__label">Média</span>
+                    <span class="kpi__value">@Model.DailyStatistics.AverageTemperatureC.ToString("0.0") °C</span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi__label">Umidade Média</span>
+                    <span class="kpi__value">@Model.DailyStatistics.AverageHumidityPercent %</span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi__label">Vento Médio</span>
+                    <span class="kpi__value">@Model.DailyStatistics.AverageWindSpeedMs.ToString("0.0") m/s</span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi__label">Registros Hoje</span>
+                    <span class="kpi__value">@Model.DailyStatistics.TotalRecordsToday</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="grid grid--2 grid--margin">
+        <div class="card">
+            <h2>Temperatura ao Longo do Tempo</h2>
+            <canvas id="graphTemperature" height="120"></canvas>
+        </div>
+        <div class="card">
+            <h2>Umidade ao Longo do Tempo</h2>
+            <canvas id="humidityGraph" height="120"></canvas>
+        </div>
+    </div>
+
+    <div class="card grid--margin">
+        <h2>Registros no Período</h2>
+        <div class="table-wrapper">
+            <table class="table" id="tableRecords">
+                <thead>
+                    <tr>
+                        <th>Data/Hora</th>
+                        <th>Temperatura (°C)</th>
+                        <th>Mínima (°C)</th>
+                        <th>Máxima (°C)</th>
+                        <th>Umidade (%)</th>
+                        <th>Vento (m/s)</th>
+                        <th>Pressão (hPa)</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        window.dashboardConfig = {
+            capital: "@Model.SelectedCapital",
+            startDate: "@Model.StartDate.ToString("yyyy-MM-dd")",
+            endDate: "@Model.EndDate.ToString("yyyy-MM-dd")"
+        };
+    </script>
+}
